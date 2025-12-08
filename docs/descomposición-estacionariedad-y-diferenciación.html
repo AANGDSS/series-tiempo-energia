@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>3 Descomposición, estacionariedad y diferenciación | Estructura, Datos y contexto del conjunto PJME</title>
+  <meta name="description" content="3 Descomposición, estacionariedad y diferenciación | Estructura, Datos y contexto del conjunto PJME" />
+  <meta name="generator" content="bookdown 0.45 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="3 Descomposición, estacionariedad y diferenciación | Estructura, Datos y contexto del conjunto PJME" />
+  <meta property="og:type" content="book" />
+  
+  
+  
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="3 Descomposición, estacionariedad y diferenciación | Estructura, Datos y contexto del conjunto PJME" />
+  
+  
+  
+
+<meta name="author" content="Ángel David Sánchez Serna" />
+
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+<link rel="prev" href="datos-y-contexto.html"/>
+<link rel="next" href="modelos-de-suavizamiento-exponencial-y-holt-winters.html"/>
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+
+
+<style type="text/css">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li class="chapter" data-level="1" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i><b>1</b> Propuesta de análisis: Pronóstico del consumo energético mensual en la región PJME</a></li>
+<li class="chapter" data-level="2" data-path="datos-y-contexto.html"><a href="datos-y-contexto.html"><i class="fa fa-check"></i><b>2</b> Datos y contexto</a>
+<ul>
+<li class="chapter" data-level="2.1" data-path="datos-y-contexto.html"><a href="datos-y-contexto.html#datos-contexto-y-exploraci%C3%B3n-inicial-de-la-serie-pjme"><i class="fa fa-check"></i><b>2.1</b> Datos, contexto y exploración inicial de la serie PJME</a></li>
+<li class="chapter" data-level="2.2" data-path="datos-y-contexto.html"><a href="datos-y-contexto.html#preparaci%C3%B3n-de-los-datos"><i class="fa fa-check"></i><b>2.2</b> Preparación de los datos</a></li>
+<li class="chapter" data-level="2.3" data-path="datos-y-contexto.html"><a href="datos-y-contexto.html#visualizaci%C3%B3n-inicial-de-la-serie-mensual"><i class="fa fa-check"></i><b>2.3</b> Visualización inicial de la serie mensual</a></li>
+<li class="chapter" data-level="2.4" data-path="datos-y-contexto.html"><a href="datos-y-contexto.html#promedio-m%C3%B3vil-moving-average"><i class="fa fa-check"></i><b>2.4</b> Promedio móvil (Moving Average)</a></li>
+<li class="chapter" data-level="2.5" data-path="datos-y-contexto.html"><a href="datos-y-contexto.html#rezagos-lags"><i class="fa fa-check"></i><b>2.5</b> Rezagos (Lags)</a></li>
+<li class="chapter" data-level="2.6" data-path="datos-y-contexto.html"><a href="datos-y-contexto.html#estacionalidad"><i class="fa fa-check"></i><b>2.6</b> Estacionalidad</a></li>
+<li class="chapter" data-level="2.7" data-path="datos-y-contexto.html"><a href="datos-y-contexto.html#conclusiones-de-la-unidad"><i class="fa fa-check"></i><b>2.7</b> Conclusiones de la unidad</a></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="descomposición-estacionariedad-y-diferenciación.html"><a href="descomposición-estacionariedad-y-diferenciación.html"><i class="fa fa-check"></i><b>3</b> Descomposición, estacionariedad y diferenciación</a>
+<ul>
+<li class="chapter" data-level="3.1" data-path="descomposición-estacionariedad-y-diferenciación.html"><a href="descomposición-estacionariedad-y-diferenciación.html#conversi%C3%B3n-a-objeto-de-serie-de-tiempo"><i class="fa fa-check"></i><b>3.1</b> Conversión a objeto de serie de tiempo</a></li>
+<li class="chapter" data-level="3.2" data-path="descomposición-estacionariedad-y-diferenciación.html"><a href="descomposición-estacionariedad-y-diferenciación.html#evaluaci%C3%B3n-de-la-necesidad-de-transformaci%C3%B3n"><i class="fa fa-check"></i><b>3.2</b> Evaluación de la necesidad de transformación</a></li>
+<li class="chapter" data-level="3.3" data-path="descomposición-estacionariedad-y-diferenciación.html"><a href="descomposición-estacionariedad-y-diferenciación.html#estacionariedad-de-la-serie-original"><i class="fa fa-check"></i><b>3.3</b> Estacionariedad de la serie original</a></li>
+<li class="chapter" data-level="3.4" data-path="descomposición-estacionariedad-y-diferenciación.html"><a href="descomposición-estacionariedad-y-diferenciación.html#diferenciaci%C3%B3n-recomendada"><i class="fa fa-check"></i><b>3.4</b> Diferenciación recomendada</a></li>
+<li class="chapter" data-level="3.5" data-path="descomposición-estacionariedad-y-diferenciación.html"><a href="descomposición-estacionariedad-y-diferenciación.html#estacionariedad-despu%C3%A9s-de-la-diferenciaci%C3%B3n"><i class="fa fa-check"></i><b>3.5</b> Estacionariedad después de la diferenciación</a></li>
+<li class="chapter" data-level="3.6" data-path="descomposición-estacionariedad-y-diferenciación.html"><a href="descomposición-estacionariedad-y-diferenciación.html#conclusiones-de-la-unidad-1"><i class="fa fa-check"></i><b>3.6</b> Conclusiones de la unidad</a></li>
+</ul></li>
+<li class="chapter" data-level="4" data-path="modelos-de-suavizamiento-exponencial-y-holt-winters.html"><a href="modelos-de-suavizamiento-exponencial-y-holt-winters.html"><i class="fa fa-check"></i><b>4</b> Modelos de Suavizamiento Exponencial y Holt-Winters</a>
+<ul>
+<li class="chapter" data-level="4.1" data-path="modelos-de-suavizamiento-exponencial-y-holt-winters.html"><a href="modelos-de-suavizamiento-exponencial-y-holt-winters.html#suavizamiento-exponencial-simple-ses"><i class="fa fa-check"></i><b>4.1</b> Suavizamiento Exponencial Simple (SES)</a></li>
+<li class="chapter" data-level="4.2" data-path="modelos-de-suavizamiento-exponencial-y-holt-winters.html"><a href="modelos-de-suavizamiento-exponencial-y-holt-winters.html#modelo-holt-tendencia-suavizada"><i class="fa fa-check"></i><b>4.2</b> Modelo Holt (tendencia suavizada)</a></li>
+<li class="chapter" data-level="4.3" data-path="modelos-de-suavizamiento-exponencial-y-holt-winters.html"><a href="modelos-de-suavizamiento-exponencial-y-holt-winters.html#modelo-holt-winters-tendencia-y-estacionalidad"><i class="fa fa-check"></i><b>4.3</b> Modelo Holt-Winters (tendencia y estacionalidad)</a></li>
+<li class="chapter" data-level="4.4" data-path="modelos-de-suavizamiento-exponencial-y-holt-winters.html"><a href="modelos-de-suavizamiento-exponencial-y-holt-winters.html#comparaci%C3%B3n-de-precisi%C3%B3n-entre-modelos"><i class="fa fa-check"></i><b>4.4</b> Comparación de precisión entre modelos</a></li>
+<li class="chapter" data-level="4.5" data-path="modelos-de-suavizamiento-exponencial-y-holt-winters.html"><a href="modelos-de-suavizamiento-exponencial-y-holt-winters.html#conclusiones-sobre-suavizamiento-y-holt-winters"><i class="fa fa-check"></i><b>4.5</b> Conclusiones sobre suavizamiento y Holt-Winters</a></li>
+</ul></li>
+<li class="chapter" data-level="5" data-path="ajuste-de-un-modelo-lineal-para-series-de-tiempo.html"><a href="ajuste-de-un-modelo-lineal-para-series-de-tiempo.html"><i class="fa fa-check"></i><b>5</b> Ajuste de un modelo lineal para series de tiempo</a>
+<ul>
+<li class="chapter" data-level="5.1" data-path="ajuste-de-un-modelo-lineal-para-series-de-tiempo.html"><a href="ajuste-de-un-modelo-lineal-para-series-de-tiempo.html#an%C3%A1lisis-de-los-residuos-del-modelo"><i class="fa fa-check"></i><b>5.1</b> Análisis de los residuos del modelo</a></li>
+<li class="chapter" data-level="5.2" data-path="ajuste-de-un-modelo-lineal-para-series-de-tiempo.html"><a href="ajuste-de-un-modelo-lineal-para-series-de-tiempo.html#conclusiones-de-la-secci%C3%B3n"><i class="fa fa-check"></i><b>5.2</b> Conclusiones de la sección</a></li>
+</ul></li>
+<li class="chapter" data-level="6" data-path="modelo-prophet-aplicado-a-la-serie-pjme.html"><a href="modelo-prophet-aplicado-a-la-serie-pjme.html"><i class="fa fa-check"></i><b>6</b> Modelo Prophet aplicado a la serie PJME</a></li>
+<li class="chapter" data-level="7" data-path="redes-neuronales-elman-y-jordan-rsnns.html"><a href="redes-neuronales-elman-y-jordan-rsnns.html"><i class="fa fa-check"></i><b>7</b> Redes Neuronales Elman y Jordan (RSNNS)</a>
+<ul>
+<li class="chapter" data-level="7.1" data-path="redes-neuronales-elman-y-jordan-rsnns.html"><a href="redes-neuronales-elman-y-jordan-rsnns.html#preparaci%C3%B3n-de-los-datos-para-las-redes-neuronales"><i class="fa fa-check"></i><b>7.1</b> Preparación de los datos para las redes neuronales</a></li>
+<li class="chapter" data-level="7.2" data-path="redes-neuronales-elman-y-jordan-rsnns.html"><a href="redes-neuronales-elman-y-jordan-rsnns.html#red-neuronal-elman"><i class="fa fa-check"></i><b>7.2</b> Red neuronal Elman</a></li>
+<li class="chapter" data-level="7.3" data-path="redes-neuronales-elman-y-jordan-rsnns.html"><a href="redes-neuronales-elman-y-jordan-rsnns.html#red-neuronal-jordan"><i class="fa fa-check"></i><b>7.3</b> Red neuronal Jordan</a></li>
+<li class="chapter" data-level="7.4" data-path="redes-neuronales-elman-y-jordan-rsnns.html"><a href="redes-neuronales-elman-y-jordan-rsnns.html#comparaci%C3%B3n-de-desempe%C3%B1o-de-elman-y-jordan"><i class="fa fa-check"></i><b>7.4</b> Comparación de desempeño de Elman y Jordan</a></li>
+<li class="chapter" data-level="7.5" data-path="redes-neuronales-elman-y-jordan-rsnns.html"><a href="redes-neuronales-elman-y-jordan-rsnns.html#gr%C3%A1fico-comparativo-de-predicciones"><i class="fa fa-check"></i><b>7.5</b> Gráfico comparativo de predicciones</a></li>
+<li class="chapter" data-level="7.6" data-path="redes-neuronales-elman-y-jordan-rsnns.html"><a href="redes-neuronales-elman-y-jordan-rsnns.html#conclusiones-sobre-los-resultados"><i class="fa fa-check"></i><b>7.6</b> Conclusiones sobre los resultados</a></li>
+</ul></li>
+<li class="chapter" data-level="8" data-path="redes-neuronales-mejoradas.html"><a href="redes-neuronales-mejoradas.html"><i class="fa fa-check"></i><b>8</b> Redes Neuronales Mejoradas</a></li>
+<li class="chapter" data-level="9" data-path="conclusiones.html"><a href="conclusiones.html"><i class="fa fa-check"></i><b>9</b> Conclusiones</a></li>
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">Estructura, Datos y contexto del conjunto PJME</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="descomposición-estacionariedad-y-diferenciación" class="section level1 hasAnchor" number="3">
+<h1><span class="header-section-number">3</span> Descomposición, estacionariedad y diferenciación<a href="descomposición-estacionariedad-y-diferenciación.html#descomposici%C3%B3n-estacionariedad-y-diferenciaci%C3%B3n" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<p>En esta sección se analiza la estructura interna de la serie mediante su descomposición en componentes de tendencia, estacionalidad y residuo. Además, se evalúa la estacionariedad de la serie y se aplican diferenciaciones cuando son necesarias, justificando cada decisión a partir de la evidencia numérica y gráfica.</p>
+<div id="conversión-a-objeto-de-serie-de-tiempo" class="section level2 hasAnchor" number="3.1">
+<h2><span class="header-section-number">3.1</span> Conversión a objeto de serie de tiempo<a href="descomposición-estacionariedad-y-diferenciación.html#conversi%C3%B3n-a-objeto-de-serie-de-tiempo" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Primero se construye un objeto <code>ts</code> con frecuencia mensual (12), a partir de la serie mensual preparada en la sección anterior.</p>
+<p>Descomposición de la serie</p>
+<p>Se utiliza una descomposición clásica aditiva, separando la serie en tres componentes: tendencia, estacionalidad y residuo.</p>
+<p><img src="series-tiempo-energia_files/figure-html/descomposicion-1.png" width="672" /></p>
+<p>La descomposición aditiva muestra que la serie está compuesta por una tendencia suave, una estacionalidad anual muy marcada y un componente aleatorio de variabilidad moderada. La tendencia exhibe periodos prolongados de aumento y disminución que reflejan cambios estructurales en la demanda energética a lo largo del tiempo. La estacionalidad, en cambio, se mantiene estable: los meses de verano presentan picos recurrentes y los meses de primavera/otoño registran los valores más bajos, lo cual coincide con los ciclos climáticos habituales de la región. Este comportamiento confirma la presencia de un patrón altamente predecible en la serie.</p>
+</div>
+<div id="evaluación-de-la-necesidad-de-transformación" class="section level2 hasAnchor" number="3.2">
+<h2><span class="header-section-number">3.2</span> Evaluación de la necesidad de transformación<a href="descomposición-estacionariedad-y-diferenciación.html#evaluaci%C3%B3n-de-la-necesidad-de-transformaci%C3%B3n" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<pre><code>## [1] 0.4660902</code></pre>
+<p>Si <code>lambda_boxcox ≈ 1</code>, no es necesaria una transformación adicional.</p>
+</div>
+<div id="estacionariedad-de-la-serie-original" class="section level2 hasAnchor" number="3.3">
+<h2><span class="header-section-number">3.3</span> Estacionariedad de la serie original<a href="descomposición-estacionariedad-y-diferenciación.html#estacionariedad-de-la-serie-original" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p><img src="series-tiempo-energia_files/figure-html/estacionariedad-original-1.png" width="672" /></p>
+<pre><code>## 
+##  Augmented Dickey-Fuller Test
+## 
+## data:  pjme_ts
+## Dickey-Fuller = -5.0964, Lag order = 5, p-value = 0.01
+## alternative hypothesis: stationary</code></pre>
+<p>El correlograma (ACF) evidencia autocorrelaciones fuertes en múltiplos de 12, lo que confirma que la estacionalidad anual es dominante y persistente. Sin embargo, el Test de Dickey–Fuller Aumentado (ADF) arrojó un valor p = 0.01, lo que indica que la serie es estacionaria en su componente no estacional, es decir, no se requiere diferenciación regular (d = 0). Esto coincide con la recomendación automática (ndiffs = 0). No obstante, el patrón estacional sí genera dependencia significativa y nsdiffs = 1 sugiere que una diferenciación estacional podría mejorar la estacionariedad para modelos SARIMA, aunque no es obligatoria para la interpretación descriptiva.</p>
+</div>
+<div id="diferenciación-recomendada" class="section level2 hasAnchor" number="3.4">
+<h2><span class="header-section-number">3.4</span> Diferenciación recomendada<a href="descomposición-estacionariedad-y-diferenciación.html#diferenciaci%C3%B3n-recomendada" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<pre><code>##                           Tipo Valor
+## 1 Diferencia no estacional (d)     0
+## 2    Diferencia estacional (D)     1</code></pre>
+</div>
+<div id="estacionariedad-después-de-la-diferenciación" class="section level2 hasAnchor" number="3.5">
+<h2><span class="header-section-number">3.5</span> Estacionariedad después de la diferenciación<a href="descomposición-estacionariedad-y-diferenciación.html#estacionariedad-despu%C3%A9s-de-la-diferenciaci%C3%B3n" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p><img src="series-tiempo-energia_files/figure-html/diferencias-1.png" width="672" /></p>
+<p>Al aplicar la diferenciación estacional de orden 1 (lag = 12), la serie resultante elimina la estacionalidad persistente y deja una señal más errática alrededor de cero, tal como se espera en una serie correctamente diferenciada solo por estacionalidad. Esto confirma que la estacionalidad es el principal factor que rompe la estacionariedad y que la tendencia es relativamente suave.</p>
+<p>El valor estimado de λ fue 0.466, pero como está cerca de 1, no es necesaria ninguna transformación sobre la varianza. La serie no presenta un crecimiento exponencial ni varianza creciente en el tiempo.</p>
+</div>
+<div id="conclusiones-de-la-unidad-1" class="section level2 hasAnchor" number="3.6">
+<h2><span class="header-section-number">3.6</span> Conclusiones de la unidad<a href="descomposición-estacionariedad-y-diferenciación.html#conclusiones-de-la-unidad-1" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>La descomposición de la serie confirmó la presencia de una tendencia suave y una estacionalidad anual altamente consistente, características que explican gran parte del comportamiento del consumo energético mensual. La prueba ADF indicó que la serie es estacionaria en su componente no estacional (d = 0), aunque el análisis de autocorrelaciones reveló persistencia estacional suficiente para justificar una diferenciación estacional de orden 1 (D = 1), recomendación que coincide con nsdiffs(). La serie diferenciada mostró efectivamente la eliminación del patrón estacional, reforzando este resultado. Por otro lado, la estimación del parámetro Box-Cox (λ ≈ 0.47) no sugiere necesidad de transformar la varianza, dado que la serie mantiene estabilidad en su amplitud. En conjunto, estos análisis permiten concluir que la serie requiere controlar únicamente la estacionalidad para modelar adecuadamente sus componentes y construir pronósticos más precisos en unidades posteriores.</p>
+</div>
+</div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="datos-y-contexto.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+<a href="modelos-de-suavizamiento-exponencial-y-holt-winters.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+"sharing": {
+"github": false,
+"facebook": true,
+"twitter": true,
+"linkedin": false,
+"weibo": false,
+"instapaper": false,
+"vk": false,
+"whatsapp": false,
+"all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+},
+"fontsettings": {
+"theme": "white",
+"family": "sans",
+"size": 2
+},
+"edit": {
+"link": null,
+"text": null
+},
+"history": {
+"link": null,
+"text": null
+},
+"view": {
+"link": null,
+"text": null
+},
+"download": null,
+"search": {
+"engine": "fuse",
+"options": null
+},
+"toc": {
+"collapse": "subsection"
+}
+});
+});
+</script>
+
+</body>
+
+</html>

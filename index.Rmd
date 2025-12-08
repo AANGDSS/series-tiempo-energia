@@ -1,0 +1,22 @@
+---
+title: "Análisis y pronóstico de consumo energético mensual (PJME)"
+author: "Ángel David Sánchez Serna"
+site: bookdown::bookdown_site
+documentclass: book
+output:
+  bookdown::gitbook: default
+---
+
+# Propuesta de análisis: Pronóstico del consumo energético mensual en la región PJME
+
+El presente proyecto utilizará información pública del conjunto de datos **PJM Hourly Energy Consumption – PJME**, disponible en la plataforma Kaggle. Este dataset contiene mediciones reales del consumo energético (en megavatios) registradas cada hora en la región Mid-Atlantic del sistema eléctrico PJM Interconnection, una de las redes de transmisión y distribución más grandes de los Estados Unidos. Esta fuente de datos es de acceso abierto y no contiene información personal ni confidencial, por lo cual su uso en este proyecto académico es completamente permitido.
+
+Para el desarrollo del curso se trabajará una serie temporal con **frecuencia mensual**, obtenida mediante la agregación estadística de los datos horarios originales. La demanda energética es una variable de alto interés en el campo de la analítica, ya que permite comprender el comportamiento de los sistemas eléctricos, anticipar picos de carga, planificar la operación y optimizar recursos. Contar con un modelo de pronóstico aporta un valor agregado significativo, pues facilita la toma de decisiones en contextos como mantenimiento preventivo, estimación de capacidad, gestión de costos y preparación frente a condiciones climáticas extremas.
+
+La elección de esta variable se fundamenta en tres razones principales: 
+
+1. **Disponibilidad y calidad del dato**: el dataset proviene de registros operativos reales y su estructura permite una exploración rigurosa.  
+2. **Presencia de patrones temporales**: la demanda energética presenta tendencia, estacionalidad y variaciones de largo plazo, lo que la convierte en un caso ideal para aplicar los métodos vistos en la asignatura.  
+3. **Relevancia práctica**: el pronóstico energético es un problema común en ingeniería, economía y ciencia de datos, por lo que trabajar con este tipo de información desarrolla competencias aplicables a escenarios reales.
+
+A partir de esta selección, las siguientes unidades del curso abordarán la exploración inicial de la serie, la identificación de patrones, la descomposición, el análisis de estacionariedad y la implementación gradual de modelos como suavizamiento exponencial, Holt-Winters, ARIMA/SARIMA, Prophet y redes neuronales recurrentes.

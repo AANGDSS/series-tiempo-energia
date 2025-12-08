@@ -1,0 +1,6 @@
+book_filename: "series-tiempo-energia"
+output_dir: "docs"
+delete_merged_file: true
+rmd_files:
+  - "index.Rmd"
+  - "01-datos-y-contexto.Rmd"
